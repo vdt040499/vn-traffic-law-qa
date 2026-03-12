@@ -1,3 +1,11 @@
+---
+title: "VN Traffic Law QA"
+emoji: "🚦"
+colorFrom: "blue"
+colorTo: "green"
+sdk: "docker"
+pinned: false
+---
 # 🚦 Vietnamese Traffic Law Q&A System
 
 An intelligent AI-powered traffic violation lookup system that combines **Vector Search** (Semantic search via AI Embeddings), **Knowledge Graph**, and a **Neo4j** database.

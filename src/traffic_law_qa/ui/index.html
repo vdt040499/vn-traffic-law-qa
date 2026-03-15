@@ -3,498 +3,534 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Tra Cứu Vi Phạm Luật Giao Thông</title>
+  <title>TrafficLaw VN – Tra Cứu Vi Phạm Giao Thông</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Thiết lập font, màu nền, màu chữ mặc định cho body */
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f3f3f3;
-      color: #222;
-      line-height: 1.5;
-      font-size: 15;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    /* Biến CSS – theme mặc định (light) */
+    /* ============================================
+       CSS VARIABLES
+    ============================================ */
     :root {
-      --primary: #f7941d;
-      --primary-dark: #e1571a;
-      --accent: #d52027;
-      --border: #ddd;
-      --bg-card: #ffffff;
-      --bg-body: #f3f3f3;
-      --text-main: #222;
-      --text-muted: #666;
-      --score-bar: #1e90ff;
+      --primary:        #7c3aed;
+      --primary-dark:   #6d28d9;
+      --primary-hover:  #5b21b6;
+      --primary-light:  #ede9fe;
+      --primary-mid:    #c4b5fd;
+      --accent:         #f43f5e;
+      --success:        #059669;
+      --success-light:  #d1fae5;
+      --warning:        #d97706;
+      --warning-light:  #fef3c7;
+      --danger:         #dc2626;
+      --danger-light:   #fee2e2;
+
+      --bg:             #f5f3ff;
+      --surface:        #ffffff;
+      --surface-2:      #faf9ff;
+      --border:         #e5e0fb;
+      --text:           #1e1b4b;
+      --text-2:         #6b7280;
+      --text-3:         #9ca3af;
+
+      --shadow-sm:  0 1px 4px rgba(109,40,217,0.06);
+      --shadow:     0 4px 20px rgba(109,40,217,0.10);
+      --shadow-lg:  0 12px 48px rgba(109,40,217,0.15);
+
+      --radius:     14px;
+      --radius-sm:  8px;
+      --radius-pill: 999px;
+      --nb-h:       62px;
     }
 
-    /* Khi body có class .dark-mode → override biến màu */
     body.dark-mode {
-      --bg-body: #111827;
-      --bg-card: #1f2933;
-      --border: #374151;
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-      --primary: #f59e0b;
-      --primary-dark: #ea580c;
-      --accent: #f97316;
-      --score-bar: #3b82f6;
-      background: var(--bg-body);
-      color: var(--text-main);
+      --bg:             #0d0b1e;
+      --surface:        #13102a;
+      --surface-2:      #1a1635;
+      --border:         #2e2a50;
+      --text:           #f0eeff;
+      --text-2:         #a8a3c8;
+      --text-3:         #5e597a;
+      --primary:        #8b5cf6;
+      --primary-dark:   #7c3aed;
+      --primary-light:  #1f1b3a;
+      --primary-mid:    #3b3266;
+      --shadow-sm:  0 1px 4px rgba(0,0,0,0.3);
+      --shadow:     0 4px 20px rgba(0,0,0,0.45);
+      --shadow-lg:  0 12px 48px rgba(0,0,0,0.6);
     }
 
-    /* Wrapper chính, giới hạn max-width và canh giữa */
-    .container {
-      width: 100%;
-      max-width: 1400px;
+    /* ============================================
+       BASE
+    ============================================ */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: var(--nb-h);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.dark-mode .navbar {
+      background: rgba(13,11,30,0.90);
+    }
+
+    .nb-inner {
+      height: 100%;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 0 0px;
-    }
-
-    /* TOPBAR (thanh trên cùng) */
-    .topbar {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      font-size: 13px;
-      padding: 6px 0;
-    }
-
-    body.dark-mode .topbar {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    }
-
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .topbar-left span {
-      margin-right: 20px;
-      opacity: 0.9;
-    }
-
-    .topbar-right a {
-      margin-left: 20px;
-      font-weight: 500;
-    }
-
-    /* HEADER (logo + nút dark mode + mô tả) */
-    .header {
-      background: #fff;
-      border-bottom: 2px solid var(--primary);
-      padding: 10px 0;
-    }
-
-    body.dark-mode .header {
-      background: #111827;
-      border-bottom-color: #374151;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-area {
+      padding: 0 24px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .logo-circle {
-      width: 75px;
-      height: 75px;
-      border-radius: 50%;
-      border: 4px solid var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--primary-dark);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .logo-text h1 {
-      font-size: 20px;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-    }
-
-    body.dark-mode .logo-text h1 {
-      color: #f9fafb;
-    }
-
-    .logo-text span {
-      font-size: 15px;
-      color: #555;
-    }
-
-    body.dark-mode .logo-text span {
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      font-size: 13px;
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
-    .law-viewer {
-      margin-top: 8px;
-      width: 100%;
-      max-height: 80vh;
-    }
-
-    /* Nút bật/tắt dark mode */
-    .dark-toggle-btn {
-      padding: 4px 10px;
-      font-size: 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f3f0f2;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
-        transform 0.08s ease, box-shadow 0.15s ease;
-    }
-
-    .dark-toggle-btn span {
-      font-size: 14px;
-    }
-
-    .dark-toggle-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    body.dark-mode .dark-toggle-btn {
-      background: #111827;
-      color: #e5e7eb;
-      border-color: #4b5563;
-    }
-
-    /* NAV – thanh menu dưới header */
-    .nav {
-      background: var(--primary);
-      border-bottom: 4px solid var(--primary-dark);
-    }
-
-    body.dark-mode .nav {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    .nav ul {
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .nav li {
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #fff;
-      border-right: 1px solid rgba(255, 255, 255, 0.3);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav li:hover {
-      background: rgba(0, 0, 0, 0.06);
-    }
-
-    .nav li.active {
-      background: #fff4e5;
-      color: var(--primary-dark);
-    }
-
-    .search-row--compact {
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .decree-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-right: 4px;
-      white-space: nowrap;
-    }
-
-    .decree-select {
-      padding: 6px 8px;
-      font-size: 13px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-    }
-
-    body.dark-mode .decree-select {
-      background: #111827;
-      border-color: #4b5563;
-      color: #e5e7eb;
-    }
-
-    /* SEARCH BAR – phần nhập câu hỏi */
-    .search-bar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0 10px;
-    }
-
-    body.dark-mode .search-bar {
-      background: #111827;
-      border-bottom-color: #374151;
-    }
-
-    .search-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .search-row input {
-      flex: 1;
-      min-width: 220px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      font-size: 15px;
-      background: #ffffff;
-      color: var(--text-main);
-    }
-
-    body.dark-mode .search-row input {
-      background: #111827;
-      border-color: #4b5563;
-      color: #e5e7eb;
-    }
-
-    .search-row button {
-      background: #ffdd00;
-      border: 1px solid #f0c200;
-      padding: 8px 20px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-transform: uppercase;
-      border-radius: 3px;
-    }
-
-    .search-row button:hover {
-      filter: brightness(0.97);
-    }
-
-    .search-meta {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* LAYOUT 3 CỘT – trái / giữa / phải */
-    .layout {
-      margin-top: 12px;
-      margin-bottom: 12px;
-    }
-
-    .columns {
-      display: grid;
-      grid-template-columns:
-        minmax(160px, 0.25fr)
-        /* 20% */
-        minmax(0, 0.55fr)
-        /* 55–60% */
-        minmax(130px, 0.20fr);
-      /* 20% */
-      gap: 16px;
-    }
-
-    /* Card chung cho các khối giao diện */
-    .card {
-      background: var(--bg-card);
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-      padding: 10px;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    body.dark-mode .card {
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Header trong mỗi card */
-    .card-header {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      margin: -10px -10px 12px -10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-card);
-      border-radius: 3px 3px 0 0;
-    }
-
-    body.dark-mode .card-header {
-      border-bottom-color: #374151;
-    }
-
-    .card-header h2 {
-      font-size: 14px;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-    }
-
-    .badge-hot {
-      background: var(--accent);
-      color: #fff;
-      padding: 1px 6px;
-      font-size: 11px;
-      border-radius: 3px;
-      text-transform: uppercase;
-    }
-
-    /* SIDEBAR – SVG + ANIMATION */
-    .sidebar-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sidebar-item {
+    /* Brand */
+    .nb-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 8px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nb-brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #a78bfa);
       border-radius: 10px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition:
-        background 0.18s ease,
-        border-color 0.18s ease,
-        transform 0.12s ease,
-        box-shadow 0.18s ease;
-      font-size: 13px;
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
-
-    .sidebar-item:hover {
-      background: #fff7ec;
-      border-color: #ffe0b5;
-      transform: translateX(2px);
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    body.dark-mode .sidebar-item:hover {
-      background: #111827;
-      border-color: #4b5563;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    .sidebar-item.active {
-      background: #fff3d4;
-      border-color: #f7941d;
-      box-shadow: 0 3px 8px rgba(247, 148, 29, 0.18);
-    }
-
-    body.dark-mode .sidebar-item.active {
-      background: #111827;
-      border-color: #f59e0b;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
-    }
-
-    .sidebar-icon-wrapper {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f97316, #fb923c);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       color: #fff;
-      transition:
-        transform 0.15s ease,
-        box-shadow 0.18s ease,
-        background 0.18s ease;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(124,58,237,0.4);
     }
 
-    .sidebar-item:hover .sidebar-icon-wrapper,
-    .sidebar-item.active .sidebar-icon-wrapper {
-      transform: scale(1.05) rotate(-2deg);
-      box-shadow: 0 3px 6px rgba(249, 115, 22, 0.35);
-      background: linear-gradient(135deg, #fb923c, #f97316);
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.4px;
+      line-height: 1.2;
     }
 
-    .sidebar-icon-wrapper svg {
-      width: 16px;
-      height: 16px;
-    }
+    body.dark-mode .brand-name { color: var(--primary); }
 
-    .sidebar-number {
-      font-weight: 700;
-      color: #f97316;
-      min-width: 18px;
-      text-align: right;
-    }
+    .brand-vn { color: var(--accent); }
 
-    .sidebar-content {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-align: left;
-    }
-
-    .sidebar-label {
-      font-weight: 600;
-    }
-
-    .sidebar-sub {
+    .brand-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--text-3);
+      display: block;
+      letter-spacing: 0.2px;
     }
 
-    /* KẾT QUẢ – text meta, danh sách, v.v. */
-    .answer-meta {
+    /* Nav tabs (pill group) */
+    .nb-tabs {
+      flex: 1;
+      display: flex;
+      gap: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      max-width: 420px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      color: var(--text-2);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(124,58,237,0.45);
+    }
+
+    /* Actions */
+    .nb-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nb-select {
+      padding: 7px 10px;
       font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    .nb-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+
+    .nb-dark-btn {
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .nb-dark-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* ============================================
+       HERO + CHIPS (wrapped in #search-bar for JS show/hide)
+    ============================================ */
+    #search-bar { display: block; }
+
+    .hero {
+      background: linear-gradient(140deg, #4c1d95 0%, #6d28d9 35%, #7c3aed 65%, #9333ea 100%);
+      padding: 44px 0 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 90% at 15% 60%, rgba(196,181,253,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 60% at 85% 25%, rgba(244,63,94,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-eyebrow span { color: #fde68a; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.98);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.4);
+      padding: 6px 6px 6px 20px;
+      gap: 10px;
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      color: var(--text-3);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text);
+      padding: 8px 0;
+      min-width: 0;
+    }
+
+    .search-input::placeholder { color: var(--text-3); }
+
+    .search-btn {
+      padding: 11px 28px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 16px rgba(124,58,237,0.45);
+    }
+
+    .search-btn:active { transform: scale(0.97); }
+
+    .search-hint {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 12px;
+    }
+
+    /* ============================================
+       CHIPS BAR
+    ============================================ */
+    .chips-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      box-shadow: 0 2px 8px rgba(109,40,217,0.05);
+    }
+
+    .chips-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chips-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-3);
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    /* sidebar-item now styled as chips */
+    .sidebar-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease,
+                  box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .sidebar-item:hover {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-item.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(124,58,237,0.35);
+    }
+
+    .chip-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .sidebar-item.active .chip-icon { opacity: 1; }
+
+    /* ============================================
+       MAIN CONTENT
+    ============================================ */
+    .main { padding: 22px 0 48px; }
+
+    .content-grid {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 296px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .content-grid--full {
+      grid-template-columns: 1fr;
+    }
+
+    /* ============================================
+       RESULTS PANEL
+    ============================================ */
+    .results-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .rp-header {
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%);
+    }
+
+    body.dark-mode .rp-header {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, var(--surface) 100%);
+    }
+
+    .rp-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .rp-title-row h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-mid);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .status-badge {
+      background: rgba(139,92,246,0.2);
+      border-color: var(--primary-mid);
+      color: var(--primary);
+    }
+
+    .rp-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+
+    .filter-select {
+      padding: 5px 8px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .meta-line {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 3px;
+    }
+
+    .intent-line {
+      font-size: 12px;
+      color: var(--text-3);
     }
 
     .highlight {
@@ -502,864 +538,787 @@
       font-weight: 600;
     }
 
-    body.dark-mode .highlight {
-      color: #fbbf24;
-    }
+    body.dark-mode .highlight { color: var(--primary); }
 
-    .result-list {
-      margin-top: 4px;
+    /* ============================================
+       RESULT LIST ITEMS
+    ============================================ */
+    .result-list { padding: 4px 0; }
+
+    .no-result {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.7;
     }
 
     .result-item {
-      padding: 8px 4px;
-      border-bottom: 1px solid #f3f3f3;
-      font-size: 13px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
     }
 
-    body.dark-mode .result-item {
-      border-bottom-color: #374151;
-    }
-
-    .result-item:last-child {
-      border-bottom: none;
-    }
+    .result-item:last-child { border-bottom: none; }
+    .result-item:hover { background: var(--surface-2); }
 
     .result-title {
+      font-size: 13px;
       font-weight: 600;
-      color: #d17015;
-      margin-bottom: 2px;
+      color: var(--text);
+      margin-bottom: 7px;
+      line-height: 1.55;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
 
-    body.dark-mode .result-title {
-      color: #d17015;
+    .result-title strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--primary), #a78bfa);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .result-law {
-      font-size: 12px;
-      color: #555;
-      margin-top: 2px;
-    }
-
-    body.dark-mode .result-law {
-      color: #af6d41;
-    }
-
-    .result-penalty {
-      font-size: 12px;
-      color: #333;
-      margin-top: 2px;
-    }
-
-    body.dark-mode .result-penalty {
-      color: #e5e7eb;
-    }
-
-    .result-extra {
-      font-size: 12px;
-      color: #aa0000;
-      margin-top: 2px;
-    }
-
-    body.dark-mode .result-extra {
-      color: #fca5a5;
-    }
-
-    .no-result {
-      font-style: italic;
-      color: #888;
-      padding: 4px 0;
-    }
-
-    body.dark-mode .no-result {
-      color: #9ca3af;
-    }
-
-    /* SCORE / RANKING UI */
     .score-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 4px 0;
+      margin: 5px 0 7px;
     }
 
     .score-bar {
       flex: 1;
-      height: 6px;
-      border-radius: 4px;
-      background: #eee;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--border);
       overflow: hidden;
-    }
-
-    body.dark-mode .score-bar {
-      background: #111827;
     }
 
     .score-bar-fill {
       height: 100%;
-      border-radius: 4px;
-      background: var(--score-bar);
-      /* xanh biển */
-      transition: width 0.25s ease-out;
+      background: linear-gradient(90deg, var(--primary), #a78bfa);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease-out;
     }
 
     .score-text {
-      font-size: 12px;
-      color: #555;
+      font-size: 11px;
+      color: var(--text-3);
       white-space: nowrap;
     }
 
-    body.dark-mode .score-text {
-      color: #e5e7eb;
-    }
-
-    /* Filter loại phương tiện (dropdown) */
-    .filter-row {
+    .result-law {
+      font-size: 12px;
+      color: var(--text-2);
+      margin: 5px 0 3px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .filter-row label {
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
       font-weight: 500;
+      line-height: 1.4;
     }
 
-    .filter-select {
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
+    .tag--law {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
 
-    body.dark-mode .filter-select {
-      background: #111827;
-      border-color: #4b5563;
-      color: #e5e7eb;
+    body.dark-mode .tag--law {
+      background: rgba(30,58,138,0.25);
+      color: #93c5fd;
+      border-color: rgba(147,197,253,0.25);
     }
 
-    /* CỘT PHẢI – banner info, lịch sử, ... */
-    .info-banner {
+    .tag--vehicle {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    body.dark-mode .tag--vehicle {
+      background: rgba(20,83,45,0.25);
+      color: #86efac;
+      border-color: rgba(134,239,172,0.2);
+    }
+
+    .result-penalty {
       font-size: 13px;
-      padding: 8px;
-      background: #fff7eb;
-      border-radius: 3px;
-      border: 1px dashed #f1b770;
+      font-weight: 700;
+      color: var(--warning);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    body.dark-mode .info-banner {
-      background: #111827;
-      border-color: #4b5563;
-      color: #e5e7eb;
+    .result-penalty::before {
+      content: '💰';
+      font-size: 13px;
     }
 
-    .info-banner strong {
+    .result-extra {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .result-extra::before {
+      content: '⚠️';
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       INFO PANEL (sticky right sidebar)
+    ============================================ */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: calc(var(--nb-h) + 16px);
+    }
+
+    .ip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ip-card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%);
+    }
+
+    body.dark-mode .ip-card-header {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, var(--surface) 100%);
+    }
+
+    .ip-card-header h3 {
+      font-size: 11px;
+      font-weight: 700;
       color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    body.dark-mode .ip-card-header h3 { color: var(--primary); }
+
+    .history-empty {
+      padding: 20px 16px;
+      font-size: 12px;
+      color: var(--text-3);
+      text-align: center;
+      font-style: italic;
     }
 
     .history-item {
-      padding: 6px 0;
-      border-bottom: 1px solid #f3f3f3;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
+      transition: background 0.15s ease;
       font-size: 12px;
     }
 
-    body.dark-mode .history-item {
-      border-bottom-color: #374151;
+    .history-item:last-child { border-bottom: none; }
+
+    .history-item:hover { background: var(--primary-light); }
+
+    .history-item div:first-child {
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
     }
 
-    .history-item:hover {
-      background: #fff8ec;
-    }
-
-    body.dark-mode .history-item:hover {
-      background: #111827;
-    }
-
-    /* FOOTER */
-    .footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      font-size: 15px;
-      color: #666;
-      padding: 12px 0 18px;
-    }
-
-    body.dark-mode .footer {
-      background: #111827;
-      border-top-color: #374151;
-      color: #9ca3af;
-    }
-
-    /* TAB CONTENT */
-    .tab-content {
-      display: block;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* STATISTICS DASHBOARD */
-    .stat-box {
-      background: var(--bg-card);
+    .ip-note {
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.7;
+      background: linear-gradient(135deg, #faf5ff, var(--surface));
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
+      border-left: 3px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ip-note strong {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    body.dark-mode .ip-note {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), var(--surface));
+    }
+
+    body.dark-mode .ip-note strong { color: var(--primary); }
+
+    /* ============================================
+       STATS & CAPABILITIES
+    ============================================ */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 16px;
       text-align: center;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .stat-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
     }
 
-    body.dark-mode .stat-box:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .stat-icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    body.dark-mode .stat-value {
-      color: var(--primary);
-    }
-
-    .stat-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .stat-help {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-style: italic;
-    }
+    .stat-icon { font-size: 30px; margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .stat-label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .stat-help { font-size: 11px; color: var(--text-3); font-style: italic; margin-top: 4px; }
 
     .capability-box {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
+      border-radius: var(--radius-sm);
+      padding: 14px;
       text-align: center;
     }
 
-    .capability-icon {
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
+    .capability-icon { font-size: 22px; margin-bottom: 6px; }
+    .capability-name { font-size: 12px; font-weight: 600; color: var(--text); }
 
-    .capability-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
+    /* hidden mini-stat placeholders (IDs needed by JS) */
+    .mini-stat-value { font-size: 14px; font-weight: 700; color: var(--primary); }
+    .mini-stat-label { font-size: 10px; color: var(--text-3); }
 
-    /* Refresh button */
+    /* refresh button */
     .refresh-btn {
       background: transparent;
       border: none;
       font-size: 14px;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-      transition: background 0.2s ease, transform 0.2s ease;
+      padding: 3px 6px;
+      border-radius: var(--radius-sm);
+      transition: background 0.18s ease, transform 0.2s ease;
     }
 
     .refresh-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(0,0,0,0.05);
       transform: rotate(90deg);
     }
 
-    body.dark-mode .refresh-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+    .refresh-btn:active { transform: rotate(180deg); }
+
+    /* ============================================
+       TAB: PLACEHOLDER PAGES
+    ============================================ */
+    .tab-placeholder {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .refresh-btn:active {
-      transform: rotate(180deg);
+    .ph-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
     }
 
-    /* MINI STATS in Sidebar */
-    .mini-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 4px;
-    }
-
-    .mini-stat-item {
+    .ph-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%);
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px;
-      background: var(--bg-body);
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      justify-content: space-between;
     }
 
-    .mini-stat-item:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    body.dark-mode .ph-header {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, var(--surface) 100%);
     }
 
-    body.dark-mode .mini-stat-item:hover {
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    .mini-stat-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .mini-stat-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .mini-stat-value {
-      font-size: 16px;
+    .ph-header h2 {
+      font-size: 13px;
       font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.2;
-    }
-
-    body.dark-mode .mini-stat-value {
-      color: var(--primary);
-    }
-
-    .mini-stat-label {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.6px;
+      color: var(--primary-dark);
     }
 
-    /* 
-    Màn hình lớn (PC 1920px)
-    Màn hình trung bình (Laptop 1366px)
-    Máy tính bảng (~768px)
-    Điện thoại (375px–414px)
+    body.dark-mode .ph-header h2 { color: var(--primary); }
 
-    => Nếu không responsive, giao diện sẽ bị: vỡ bố cục, tràn chữ, nút bấm nhỏ, layout 3 cột k thể hiển thị trên điện thoại
-    */
+    .law-viewer {
+      width: 100%;
+      max-height: 80vh;
+    }
 
-    /* Responsive dưới 960px: chuyển layout 3 cột → 1 cột */
-    @media (max-width: 960px) {
-      .columns {
+    /* ============================================
+       FOOTER
+    ============================================ */
+    .main {
+      flex: 1;
+    }
+
+    .footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.7;
+      box-shadow: 0 -2px 10px rgba(109, 40, 217, 0.06);
+    }
+
+    body.dark-mode .footer {
+      background: rgba(13, 11, 30, 0.90);
+    }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1024px) {
+      .content-grid {
         grid-template-columns: 1fr;
       }
+      .info-panel {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
     }
 
-    /* Responsive dưới 720px: điều chỉnh header, nav, search button, ... */
-    @media (max-width: 720px) {
-      .header-inner {
+    @media (max-width: 768px) {
+      .nb-tabs { display: none; }
+      .nb-inner { gap: 12px; }
+      .hero { padding: 30px 0 26px; }
+      .search-box {
         flex-direction: column;
-        align-items: flex-start;
+        border-radius: var(--radius);
+        padding: 14px;
+        gap: 10px;
       }
-
-      .nav ul {
-        overflow-x: auto;
-      }
-
-      .search-row {
-        flex-direction: column;
-      }
-
-      .search-row button {
-        width: 100%;
-      }
-
-      .header-actions {
-        align-items: flex-start;
-      }
+      .search-btn { width: 100%; padding: 13px; border-radius: var(--radius-sm); }
+      .content-grid { padding: 0 14px; }
+      .info-panel { grid-template-columns: 1fr; }
+      .chips-inner { gap: 8px; }
     }
   </style>
 </head>
 
 <body>
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="topbar-inner container">
-      <div class="topbar-left">
-        <span>Hệ thống tra cứu vi phạm Luật giao thông Việt Nam</span>
-      </div>
-      <div class="topbar-right">
-        <span>Hỗ trợ: 1900 8099</span>
-        <a href="#">Hướng dẫn</a>
-        <a href="#">Góp ý</a>
-      </div>
-    </div>
-  </div>
 
-  <!-- HEADER: logo + mô tả + dark mode toggle -->
-  <header class="header">
-    <div class="header-inner container">
-      <div class="logo-area">
-        <div class="logo-circle">
-          TRAFFIC<br />LAW
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar">
+    <div class="nb-inner">
+      <!-- Brand -->
+      <div class="nb-brand">
+        <div class="nb-brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L4 7v6c0 4.4 3.5 8.5 8 9.5 4.5-1 8-5.1 8-9.5V7z"
+              fill="currentColor" opacity="0.25" />
+            <path d="M12 3L4 7v6c0 4.4 3.5 8.5 8 9.5 4.5-1 8-5.1 8-9.5V7z"
+              stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />
+            <polyline points="8.5,12 11,14.5 15.5,9.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
-        <div class="logo-text">
-          <h1>Thư Viện Luật Giao Thông</h1>
-          <span>Tra cứu lỗi, mức phạt và căn cứ pháp lý theo Nghị định 100/2019 và 168/2024.</span>
+        <div>
+          <div class="brand-name">TrafficLaw<span class="brand-vn">VN</span></div>
+          <span class="brand-sub">Tra cứu vi phạm giao thông</span>
         </div>
       </div>
-      <div class="header-actions">
-        <!-- <div>Phiên bản demo dùng backend <strong>vietnamese-traffic-law-qa</strong></div> -->
-        <!-- Nút bật/tắt dark mode -->
-        <button id="dark-toggle" class="dark-toggle-btn" type="button">
+
+      <!-- Nav tabs (pill group) -->
+      <div class="nb-tabs">
+        <button class="nav-tab active" data-tab="search">Tra cứu vi phạm</button>
+        <button class="nav-tab" data-tab="fine">Cập nhật dữ liệu</button>
+        <button class="nav-tab" data-tab="law">Văn bản pháp luật</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="nb-actions">
+        <select id="decree-select" class="nb-select">
+          <option value="ND100">NĐ 100/2019/NĐ-CP</option>
+          <option value="ND168" selected>NĐ 168/2024/NĐ-CP</option>
+        </select>
+        <button id="dark-toggle" class="nb-dark-btn" type="button">
           <span id="dark-toggle-icon">🌙</span>
-          <span id="dark-toggle-text">Bật dark mode</span>
+          <span id="dark-toggle-text">Dark</span>
         </button>
       </div>
     </div>
-  </header>
-
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="container">
-      <ul>
-        <li class="nav-tab active" data-tab="search">Tra cứu vi phạm</li>
-        <li class="nav-tab" data-tab="fine">Cập nhật dữ liệu</li>
-        <li class="nav-tab" data-tab="law">Văn bản pháp luật</li>
-        <!-- <li class="nav-tab" data-tab="stats">Thống kê</li> -->
-      </ul>
-    </div>
   </nav>
 
-
-
-  <!-- SEARCH BAR -->
-  <section class="search-bar" id="search-bar">
-    <div class="container">
-      <form class="search-form" onsubmit="return false;">
-        <!-- HÀNG MỚI: CHỌN NGHỊ ĐỊNH -->
-        <div class="search-row search-row--compact">
-          <label for="decree-select" class="decree-label">Nghị định:</label>
-          <select id="decree-select" class="decree-select">
-            <option value="ND100">NĐ 100/2019/NĐ-CP</option>
-            <option value="ND168" selected>NĐ 168/2024/NĐ-CP</option>
-          </select>
+  <!-- ============================================================
+       HERO + CHIPS (id="search-bar" — JS shows/hides this whole block)
+  ============================================================ -->
+  <div id="search-bar">
+    <!-- Hero search -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+            <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+          </svg>
+          Căn cứ theo &nbsp;<span>NĐ 100/2019</span>&nbsp; &amp; &nbsp;<span>NĐ 168/2024</span>
         </div>
-
-        <!-- Ô TÌM KIẾM -->
-        <div class="search-row">
-          <input id="query-input" type="text"
-            placeholder="Nhập hành vi vi phạm hoặc câu hỏi. Ví dụ: 'Chạy quá tốc độ 15km/h trong khu dân cư bị phạt bao nhiêu?'" />
-          <button id="search-btn" type="button">Tìm kiếm</button>
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" />
+          </svg>
+          <input id="query-input" type="text" class="search-input"
+            placeholder="Mô tả hành vi vi phạm... vd: chạy quá tốc độ 20km/h trong khu dân cư bị phạt bao nhiêu?" />
+          <button id="search-btn" class="search-btn" type="button">Tìm kiếm</button>
         </div>
+        <p class="search-hint">Gợi ý: mô tả càng chi tiết (loại xe, địa điểm, mức vi phạm) thì kết quả càng chính xác.</p>
+      </div>
+    </section>
 
-        <div class="search-meta">
-          Gợi ý: mô tả hành vi càng cụ thể (loại xe, địa điểm, mức vi phạm) thì kết quả càng chính xác.
+    <!-- Chips bar -->
+    <div class="chips-bar">
+      <div class="chips-inner">
+        <span class="chips-label">Lỗi phổ biến</span>
+        <div class="chips-scroll">
+
+          <!-- 1 -->
+          <button class="sidebar-item" type="button"
+            data-query="vượt xe khi có biển cấm vượt hoặc trên đường nguy hiểm bị phạt bao nhiêu?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M15 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Vượt xe trái phép</span>
+          </button>
+
+          <!-- 2 -->
+          <button class="sidebar-item" type="button"
+            data-query="sử dụng điện thoại di động khi đang lái xe ô tô bị phạt bao nhiêu tiền?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="2" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="12" cy="18" r="1" fill="currentColor" />
+            </svg>
+            <span>Dùng điện thoại khi lái</span>
+          </button>
+
+          <!-- 3 -->
+          <button class="sidebar-item" type="button"
+            data-query="không thắt dây an toàn khi ngồi trên ô tô bị phạt bao nhiêu tiền?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M9 10c-2 1-3 3-3 6v2h12v-2c0-3-1-5-3-6" stroke="currentColor" stroke-width="1.8"
+                stroke-linejoin="round" />
+            </svg>
+            <span>Không thắt dây an toàn</span>
+          </button>
+
+          <!-- 4 -->
+          <button class="sidebar-item" type="button"
+            data-query="đi ngược chiều trên đường một chiều hoặc đường cấm bị phạt gì?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <path d="M16 5l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="20" y1="16" x2="4" y2="16" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <path d="M8 13l-4 3 4 3" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Đi ngược chiều</span>
+          </button>
+
+          <!-- 5 -->
+          <button class="sidebar-item" type="button"
+            data-query="không nhường đường cho xe cứu thương hoặc xe cảnh sát đang hú còi bị phạt gì?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="10" width="15" height="7" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="7" cy="18" r="1.5" fill="currentColor" />
+              <circle cx="14" cy="18" r="1.5" fill="currentColor" />
+              <path d="M20 11l2-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>Không nhường xe ưu tiên</span>
+          </button>
+
+          <!-- 6 -->
+          <button class="sidebar-item" type="button"
+            data-query="lái xe ô tô hết hạn đăng kiểm bị xử phạt như thế nào?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.5" />
+              <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <line x1="12" y1="13" x2="12" y2="17" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+              <line x1="9" y1="15" x2="15" y2="15" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+            </svg>
+            <span>Xe hết hạn đăng kiểm</span>
+          </button>
+
+          <!-- 7 -->
+          <button class="sidebar-item" type="button"
+            data-query="vượt đèn vàng không giảm tốc độ khi tham gia giao thông bị phạt gì?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="12" cy="7" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="11" r="1.5" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="12" cy="15" r="1.5" stroke="currentColor" stroke-width="1.4" />
+              <line x1="12" y1="17" x2="12" y2="20" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+            </svg>
+            <span>Vượt đèn vàng</span>
+          </button>
+
+          <!-- 8 -->
+          <button class="sidebar-item" type="button"
+            data-query="lái xe không có bảo hiểm bắt buộc trách nhiệm dân sự bị phạt bao nhiêu tiền?">
+            <svg class="chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4 7v6c0 4.4 3.5 8.5 8 9.5 4.5-1 8-5.1 8-9.5V7z"
+                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" />
+              <line x1="12" y1="9" x2="12" y2="15" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" />
+            </svg>
+            <span>Không có bảo hiểm xe</span>
+          </button>
+
         </div>
-      </form>
+      </div>
     </div>
-  </section>
+  </div>
+  <!-- end #search-bar -->
 
-  <!-- MAIN LAYOUT -->
-  <main class="layout">
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main">
+
     <!-- TAB: Tra cứu vi phạm -->
     <div id="tab-search" class="tab-content active">
-      <div class="container columns">
-        <!-- CỘT TRÁI: SIDEBAR -->
-        <aside class="card">
-          <div class="card-header">
-            <h2>Nhóm lỗi phổ biến</h2>
+      <div class="content-grid content-grid--full">
+
+        <!-- RESULTS PANEL -->
+        <section class="results-panel">
+          <div class="rp-header">
+            <div class="rp-title-row">
+              <h2>Kết quả tra cứu</h2>
+              <span id="status-label" class="status-badge">Sẵn sàng</span>
+            </div>
+            <div class="rp-filter-row">
+              <label for="vehicle-filter">Lọc:</label>
+              <select id="vehicle-filter" class="filter-select">
+                <option value="all">Tất cả phương tiện</option>
+              </select>
+            </div>
+            <div class="meta-line" id="meta-line"></div>
+            <div class="intent-line" id="intent-line"></div>
           </div>
 
-          <div class="sidebar-menu">
-            <!-- 1. Tốc độ / Làn đường -->
-            <button class="sidebar-item" type="button" data-query="chạy quá tốc độ trong khu dân cư thì bị phạt gì?">
-              <span class="sidebar-number">1.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="11" width="14" height="6" rx="2" fill="none" stroke="currentColor"
-                    stroke-width="1.6" />
-                  <circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <circle cx="15" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <line x1="2" y1="6" x2="22" y2="6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  <line x1="8" y1="6" x2="12" y2="6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Tốc độ / Làn đường</div>
-                <div class="sidebar-sub">Chạy quá tốc độ, đi sai làn, vào đường cấm…</div>
-              </div>
-            </button>
-
-            <!-- 2. Nồng độ cồn / Ma túy -->
-            <button class="sidebar-item" type="button" data-query="uống rượu, bia khi lái xe máy thì bị phạt gì?">
-              <span class="sidebar-number">2.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 3h10v5a5 5 0 0 1-5 5 5 5 0 0 1-5-5V3z" fill="none" stroke="currentColor"
-                    stroke-width="1.6" stroke-linejoin="round" />
-                  <line x1="12" y1="13" x2="12" y2="19" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                  <line x1="9" y1="19" x2="15" y2="19" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                  <path d="M8 5h8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Nồng độ cồn / Ma túy</div>
-                <div class="sidebar-sub">Uống rượu bia, chất kích thích khi điều khiển xe.</div>
-              </div>
-            </button>
-
-            <!-- 3. Dừng / Đỗ xe -->
-            <button class="sidebar-item" type="button" data-query="dừng đỗ xe sai quy định trên phố thì bị phạt gì?">
-              <span class="sidebar-number">3.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor"
-                    stroke-width="1.6" />
-                  <path d="M10 16V8h3a3 3 0 0 1 0 6h-3" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Dừng đỗ / Đỗ xe</div>
-                <div class="sidebar-sub">Dừng, đỗ sai nơi quy định, gây cản trở giao thông.</div>
-              </div>
-            </button>
-
-            <!-- 4. Giấy tờ / GPLX -->
-            <button class="sidebar-item" type="button"
-              data-query="không mang theo giấy tờ xe và giấy phép lái xe thì bị phạt gì?">
-              <span class="sidebar-number">4.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="5" y="4" width="12" height="16" rx="1.8" fill="none" stroke="currentColor"
-                    stroke-width="1.6" />
-                  <line x1="8" y1="9" x2="14" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  <line x1="8" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="1.4"
-                    stroke-linecap="round" />
-                  <line x1="8" y1="15" x2="12" y2="15" stroke="currentColor" stroke-width="1.4"
-                    stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Giấy tờ / Giấy phép lái xe</div>
-                <div class="sidebar-sub">Thiếu giấy tờ, không có hoặc không mang GPLX.</div>
-              </div>
-            </button>
-
-            <!-- 5. Mũ bảo hiểm -->
-            <button class="sidebar-item" type="button" data-query="không đội mũ bảo hiểm khi đi xe máy thì bị phạt gì?">
-              <span class="sidebar-number">5.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 13a8 8 0 0 1 16 0v1H4z" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linejoin="round" />
-                  <path d="M18 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M9 14v2a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Không đội mũ bảo hiểm</div>
-                <div class="sidebar-sub">Không đội hoặc đội sai quy cách khi đi mô tô, xe máy.</div>
-              </div>
-            </button>
-
-            <!-- 6. Chở quá người / hàng -->
-            <button class="sidebar-item" type="button"
-              data-query="chở quá số người quy định trên xe máy thì bị phạt gì?">
-              <span class="sidebar-number">6.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <circle cx="15" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <path d="M5.5 16a3.5 3.5 0 0 1 7 0v2H5.5z" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linejoin="round" />
-                  <path d="M12.5 16a3.5 3.5 0 0 1 7 0v2h-7z" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Chở người / chở hàng quá quy định</div>
-                <div class="sidebar-sub">Chở quá người, quá tải hoặc hàng cồng kềnh.</div>
-              </div>
-            </button>
-
-            <!-- 7. Đèn đỏ / tín hiệu -->
-            <button class="sidebar-item" type="button" data-query="vượt đèn đỏ khi tham gia giao thông thì bị phạt gì?">
-              <span class="sidebar-number">7.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="9" y="3" width="6" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <circle cx="12" cy="7" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <circle cx="12" cy="11" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <circle cx="12" cy="15" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <line x1="12" y1="17" x2="12" y2="20" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                  <line x1="9" y1="20" x2="15" y2="20" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Vượt đèn đỏ / Tín hiệu giao thông</div>
-                <div class="sidebar-sub">Không chấp hành tín hiệu đèn, biển báo, vạch kẻ đường.</div>
-              </div>
-            </button>
-
-            <!-- 8. Lỗi khác -->
-            <button class="sidebar-item" type="button" data-query="buôn bán trên vỉa hè thì bị phạt gì?">
-              <span class="sidebar-number">8.</span>
-              <div class="sidebar-icon-wrapper">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 19h16L12 4z" fill="none" stroke="currentColor" stroke-width="1.6"
-                    stroke-linejoin="round" />
-                  <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.6"
-                    stroke-linecap="round" />
-                  <circle cx="12" cy="17" r="1" fill="currentColor" />
-                </svg>
-              </div>
-              <div class="sidebar-content">
-                <div class="sidebar-label">Các lỗi khác</div>
-                <div class="sidebar-sub">Các hành vi vi phạm khác trong Luật giao thông.</div>
-              </div>
-            </button>
-          </div>
-        </aside>
-
-        <!-- CỘT GIỮA: KẾT QUẢ -->
-        <section class="card">
-          <div class="card-header">
-            <h2>Kết quả tra cứu</h2>
-            <span class="badge-hot" id="status-label">Sẵn sàng</span>
-          </div>
-
-          <!-- Filter loại xe -->
-          <div class="filter-row">
-            <label for="vehicle-filter">Lọc theo loại xe:</label>
-            <select id="vehicle-filter" class="filter-select">
-              <option value="all">Tất cả phương tiện</option>
-            </select>
-          </div>
-
-          <div class="answer-meta" id="meta-line">
-            Chưa có truy vấn nào.
-          </div>
-
-          <div class="answer-meta" id="intent-line" style="margin-bottom:8px;"></div>
-
-          <div class="result-list" id="result-list">
+          <div id="result-list" class="result-list">
             <div class="no-result">
-              Hãy nhập mô tả hành vi vi phạm ở trên và bấm "Tìm kiếm".
+              Hãy nhập mô tả hành vi vi phạm ở trên và bấm "Tìm kiếm".<br />
+              <span style="font-size:11px; margin-top:6px; display:block;">
+                Hoặc chọn nhanh một lỗi phổ biến từ thanh gợi ý phía trên.
+              </span>
             </div>
           </div>
         </section>
 
-        <!-- CỘT PHẢI: THỐNG KÊ / LỊCH SỬ / LƯU Ý -->
-        <aside>
-          <!-- Thống kê hệ thống
-        <div class="card" style="margin-bottom: 10px;">
-          <div class="card-header">
-            <h2>📊 Thống kê hệ thống</h2>
-            <button id="refresh-stats-btn" class="refresh-btn" type="button" title="Làm mới thống kê">🔄</button>
-          </div>
-          <div class="mini-stats">
-            <div class="mini-stat-item">
-              <span class="mini-stat-icon">📝</span>
-              <div class="mini-stat-content">
-                <div class="mini-stat-value" id="mini-stat-violations">-</div>
-                <div class="mini-stat-label">Vi phạm</div>
-              </div>
+        <!-- INFO PANEL (commented out — hidden mini-stat IDs still required by JS) -->
+        <!--
+        <aside class="info-panel">
+          <div class="ip-card">
+            <div class="ip-card-header">
+              <h3>Lịch sử tra cứu</h3>
             </div>
-            <div class="mini-stat-item">
-              <span class="mini-stat-icon">🧠</span>
-              <div class="mini-stat-content">
-                <div class="mini-stat-value" id="mini-stat-nodes">-</div>
-                <div class="mini-stat-label">Nodes</div>
-              </div>
-            </div>
-            <div class="mini-stat-item">
-              <span class="mini-stat-icon">🔗</span>
-              <div class="mini-stat-content">
-                <div class="mini-stat-value" id="mini-stat-relations">-</div>
-                <div class="mini-stat-label">Relations</div>
-              </div>
-            </div>
-            <div class="mini-stat-item">
-              <span class="mini-stat-icon">📊</span>
-              <div class="mini-stat-content">
-                <div class="mini-stat-value" id="mini-stat-density">-</div>
-                <div class="mini-stat-label">Density</div>
-              </div>
+            <div id="history-list-visible">
+              <div class="history-empty">Chưa có lịch sử.</div>
             </div>
           </div>
-        </div> -->
-
-          <!-- Lịch sử tra cứu -->
-          <div class="card">
-            <div class="card-header">
-              <h2>Lịch sử tra cứu</h2>
-            </div>
-            <div id="history-list">
-              <!-- render bằng JS -->
-            </div>
-          </div>
-
-          <div class="card info-banner" style="margin-top:10px;">
-            <strong>Lưu ý:</strong><br />
-            Kết quả được trích xuất tự động từ đồ thị Neo4j trong các Nghị định 100/2019/NĐ-CP và 168/2024/NĐ-CP.
-            Trong trường hợp có nhiều điều luật liên quan, bạn nên đọc kỹ nội dung
-            điều khoản trước khi áp dụng.
+          <div class="ip-note">
+            <strong>Lưu ý:</strong> Kết quả được trích xuất tự động từ đồ thị Neo4j trong
+            Nghị định 100/2019/NĐ-CP và 168/2024/NĐ-CP. Bạn nên đọc kỹ nội dung điều
+            khoản trước khi áp dụng.
           </div>
         </aside>
-      </div>
-    </div>
-    <!-- End tab-search -->
+        -->
 
-    <!-- TAB: Thống kê hệ thống -->
-    <div id="tab-stats" class="tab-content" style="display: none;">
-      <div class="container">
-        <h2 style="color: var(--primary-dark); margin-bottom: 20px;">📊 Dashboard Hệ thống</h2>
-
-        <!-- System Overview -->
-        <div class="card" style="margin-bottom: 16px;">
-          <div class="card-header">
-            <h2>🏗️ Tổng quan hệ thống</h2>
-          </div>
-
-          <div
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 10px;">
-            <div class="stat-box">
-              <div class="stat-icon">📝</div>
-              <div class="stat-value" id="stat-violations">-</div>
-              <div class="stat-label">Tổng Vi phạm</div>
-              <div class="stat-help">Số lượng hành vi vi phạm trong cơ sở dữ liệu</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-icon">🧠</div>
-              <div class="stat-value" id="stat-nodes">-</div>
-              <div class="stat-label">Knowledge Nodes</div>
-              <div class="stat-help">Tổng số nodes trong knowledge graph</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-icon">🔗</div>
-              <div class="stat-value" id="stat-relations">-</div>
-              <div class="stat-label">Relations</div>
-              <div class="stat-help">Tổng số mối quan hệ giữa các nodes</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-icon">📊</div>
-              <div class="stat-value" id="stat-density">-</div>
-              <div class="stat-label">Graph Density</div>
-              <div class="stat-help">Mật độ kết nối của knowledge graph (0-1)</div>
-            </div>
-          </div>
+        <!-- Hidden IDs required by JS -->
+        <div style="display:none;" aria-hidden="true">
+          <div id="history-list"></div>
+          <div id="mini-stat-violations" class="mini-stat-value">-</div>
+          <div id="mini-stat-nodes" class="mini-stat-value">-</div>
+          <div id="mini-stat-relations" class="mini-stat-value">-</div>
+          <div id="mini-stat-density" class="mini-stat-value">-</div>
         </div>
 
-        <!-- Capabilities -->
-        <div class="card" style="margin-bottom: 16px;">
-          <div class="card-header">
-            <h2>🚀 Khả năng hệ thống</h2>
-          </div>
-
-          <div id="capabilities-container"
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding: 10px;">
-            <!-- Capabilities will be rendered here by JavaScript -->
-          </div>
-        </div>
       </div>
     </div>
-    <!-- End tab-stats -->
+    <!-- end tab-search -->
 
-    <!-- TAB: Tra cứu mức phạt (placeholder) -->
+    <!-- TAB: Cập nhật dữ liệu -->
     <div id="tab-fine" class="tab-content" style="display: none;">
-      <div class="container">
-        <div class="card">
-          <div class="card-header">
-            <h2>Cập nhật dữ liệu</h2>
-          </div>
-          <div style="padding: 20px; text-align: center; color: var(--text-muted);">
-            <p>Tính năng đang được phát triển...</p>
+      <div class="tab-placeholder">
+        <div class="ph-card">
+          <div class="ph-header"><h2>Cập nhật dữ liệu</h2></div>
+          <div style="padding: 48px; text-align: center; color: var(--text-3);">
+            <p style="font-size: 14px;">Tính năng đang được phát triển...</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB: Văn bản pháp luật (placeholder) -->
+    <!-- TAB: Văn bản pháp luật -->
     <div id="tab-law" class="tab-content" style="display: none;">
-      <div class="container">
-        <div class="card">
-          <div class="card-header">
-            <h2>Văn bản pháp luật</h2>
-          </div>
-          <div style="padding: 10px;">
-            <!-- Chọn văn bản -->
-            <div class="filter-row">
-              <label for="law-select">Chọn văn bản:</label>
+      <div class="tab-placeholder">
+        <div class="ph-card">
+          <div class="ph-header"><h2>Văn bản pháp luật</h2></div>
+          <div style="padding: 16px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;
+              font-size:13px; color:var(--text-2);">
+              <label for="law-select" style="font-weight:500;">Chọn văn bản:</label>
               <select id="law-select" class="filter-select">
                 <option value="ND100">NĐ 100/2019/NĐ-CP</option>
                 <option value="ND168" selected>NĐ 168/2024/NĐ-CP</option>
               </select>
             </div>
-
-            <!-- Viewer PDF -->
             <div class="law-viewer">
-              <iframe id="law-pdf-frame" src="" width="100%" height="600"
-                style="border: 1px solid var(--border); border-radius: 4px;"></iframe>
+              <iframe id="law-pdf-frame" src="" width="100%" height="620"
+                style="border: 1px solid var(--border); border-radius: var(--radius-sm);"></iframe>
             </div>
-
-            <!-- <div style="padding: 20px; text-align: center; color: var(--text-muted);">
-            <p>Tính năng đang được phát triển...</p> -->
           </div>
         </div>
       </div>
     </div>
+
+    <!-- TAB: Thống kê -->
+    <div id="tab-stats" class="tab-content" style="display: none;">
+      <div class="tab-placeholder">
+        <div class="ph-card" style="margin-bottom: 18px;">
+          <div class="ph-header">
+            <h2>Tổng quan hệ thống</h2>
+            <button id="refresh-stats-btn" class="refresh-btn" type="button" title="Làm mới thống kê">🔄</button>
+          </div>
+          <div style="padding: 16px;">
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-icon">📝</div>
+                <div class="stat-value" id="stat-violations">-</div>
+                <div class="stat-label">Tổng Vi phạm</div>
+                <div class="stat-help">Số lượng hành vi vi phạm trong CSDL</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-icon">🧠</div>
+                <div class="stat-value" id="stat-nodes">-</div>
+                <div class="stat-label">Knowledge Nodes</div>
+                <div class="stat-help">Tổng số nodes trong knowledge graph</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-icon">🔗</div>
+                <div class="stat-value" id="stat-relations">-</div>
+                <div class="stat-label">Relations</div>
+                <div class="stat-help">Tổng số mối quan hệ giữa các nodes</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="stat-density">-</div>
+                <div class="stat-label">Graph Density</div>
+                <div class="stat-help">Mật độ kết nối (0–1)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ph-card">
+          <div class="ph-header"><h2>Khả năng hệ thống</h2></div>
+          <div id="capabilities-container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 12px; padding: 16px;">
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
   <footer class="footer">
-    <div class="container">
-      © 2025 Hệ thống Tra Cứu Vi Phạm Giao Thông.
-      Đồ án môn học “Mô hình tri thức quan hệ và ứng dụng” – Nhóm 10 – GVHD: PGS.TS. Nguyễn Đình Hiển.
-    </div>
+    © 2026 Hệ thống Tra Cứu Vi Phạm Giao Thông – Nhóm 9 – GVHD: PGS.TS. Nguyễn Đình Hiển
   </footer>
 
+  <!-- ============================================================
+       JAVASCRIPT (logic unchanged)
+  ============================================================ -->
   <script>
     // ============================================
     // Auto-detect API URL based on environment
     // ============================================
     function getApiUrl() {
-      // Nếu mở file HTML trực tiếp tĩnh trên máy tính
       if (window.location.protocol === 'file:') {
         return 'http://localhost:8000';
       }
-      // Nếu đang chạy trên Server (như Render, Localhost, Ngrok...) thì tự động lấy đúng tên miền hiện tại
       return window.location.origin;
     }
 
-    // Get API base URL and construct endpoint
     const API_BASE_URL = getApiUrl();
     const API_ENDPOINT = `${API_BASE_URL}/search`;
     const API_STATS_ENDPOINT = `${API_BASE_URL}/stats`;
 
-    // Log for debugging
     console.log('🌐 Hostname:', window.location.hostname);
     console.log('🔗 API Base URL:', API_BASE_URL);
     console.log('📡 API Endpoint:', API_ENDPOINT);
@@ -1382,21 +1341,18 @@
 
     const historyData = [];
 
-
-
-    // Lưu last query & data để filter lại
     let lastQuery = "";
     let lastData = null;
     let currentFilter = "all";
     if (vehicleFilter) {
       vehicleFilter.addEventListener("change", () => {
-        currentFilter = vehicleFilter.value;  // cập nhật loại xe đang chọn
-        renderResults();                      // render lại danh sách kết quả
+        currentFilter = vehicleFilter.value;
+        renderResults();
       });
     }
 
-    let lastDecree = ""; // ND100, ND168 hoặc ""
-    let isProgrammaticDecreeChange = false; // 🔹 đánh dấu đổi nghị định bằng code
+    let lastDecree = "";
+    let isProgrammaticDecreeChange = false;
 
     async function doSearch() {
       const q = queryInput.value.trim();
@@ -1404,27 +1360,22 @@
         alert("Vui lòng nhập mô tả hành vi vi phạm hoặc câu hỏi.");
         return;
       }
-      const decree = decreeSelect.value // "ND100", "ND168"
+      const decree = decreeSelect.value;
 
       statusLabel.textContent = "Đang tra cứu...";
-      statusLabel.style.background = "#999";
+      statusLabel.style.background = "#a78bfa";
+      statusLabel.style.color = "#fff";
+      statusLabel.style.borderColor = "transparent";
 
       try {
         const res = await fetch(API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            question: q,
-            top_k: 10,
-            document_name: decree   // 🔑 gửi nghị định lên backend
-          })
+          body: JSON.stringify({ question: q, top_k: 10, document_name: decree })
         });
 
-        if (!res.ok) {
-          throw new Error("HTTP " + res.status);
-        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
 
-        // Cập nhật dropdown filter vehicle
         const data = await res.json();
         lastQuery = q;
         lastData = data;
@@ -1436,20 +1387,20 @@
         pushHistory(q, data, decree);
 
         statusLabel.textContent = "Hoàn thành";
-        statusLabel.style.background = "#28a745";
+        statusLabel.style.background = "#d1fae5";
+        statusLabel.style.color = "#059669";
+        statusLabel.style.borderColor = "#a7f3d0";
       } catch (err) {
         console.error(err);
         statusLabel.textContent = "Lỗi";
-        statusLabel.style.background = "#d52027";
+        statusLabel.style.background = "#fee2e2";
+        statusLabel.style.color = "#dc2626";
+        statusLabel.style.borderColor = "#fecaca";
         metaLine.textContent = "Đã xảy ra lỗi khi gọi API backend. Vui lòng kiểm tra lại api.py hoặc Neo4j.";
         intentLine.textContent = "";
         resultList.innerHTML = '<div class="no-result">Không lấy được dữ liệu từ API.</div>';
       }
     }
-
-    /**
-     * Hàm render toàn bộ kết quả (dựa trên lastData + currentFilter)
-    */
 
     function renderResults() {
       if (!lastData) {
@@ -1460,7 +1411,6 @@
       const data = lastData;
       let results = data.results || [];
 
-      // Áp dụng filter loại xe
       if (currentFilter !== "all") {
         results = results.filter(r => (r.vehicle_category || "") === currentFilter);
       }
@@ -1473,38 +1423,32 @@
 
       let intentText = "";
       if (intent) {
-        intentText += 'Ý định truy vấn: <span class="highlight">' + escapeHtml(intent) + "</span>";
+        intentText += 'Ý định: <span class="highlight">' + escapeHtml(intent) + "</span>";
       }
       if (category) {
-        if (intentText) intentText += " &nbsp;|&nbsp; ";
-        intentText += 'Nhóm đối tượng: <span class="highlight">' + escapeHtml(category) + "</span>";
+        if (intentText) intentText += " &nbsp;·&nbsp; ";
+        intentText += 'Nhóm: <span class="highlight">' + escapeHtml(category) + "</span>";
       }
       if (currentFilter !== "all") {
-        if (intentText) intentText += " &nbsp;|&nbsp; ";
-        intentText += 'Đang lọc theo loại xe: <span class="highlight">' + escapeHtml(currentFilter) + "</span>";
+        if (intentText) intentText += " &nbsp;·&nbsp; ";
+        intentText += 'Lọc xe: <span class="highlight">' + escapeHtml(currentFilter) + "</span>";
       }
       if (lastDecree) {
-        if (intentText) intentText += " &nbsp;|&nbsp; ";
-        intentText += 'Nghị định: <span class="highlight">' + escapeHtml(lastDecree) + "</span>";
+        if (intentText) intentText += " &nbsp;·&nbsp; ";
+        intentText += 'NĐ: <span class="highlight">' + escapeHtml(lastDecree) + "</span>";
       }
       intentLine.innerHTML = intentText;
 
       if (!results.length) {
         resultList.innerHTML =
-          // '<div class="no-result">Không tìm thấy điều luật phù hợp với bộ lọc hiện tại. Hãy thử bỏ lọc hoặc mô tả chi tiết hơn.</div>';
-          // '<div class="no-result">Không tìm thấy điều luật phù hợp với câu hỏi này trong dữ liệu Nghị định 100/2019/NĐ-CP.</div>';
           '<div class="no-result">Không tìm thấy điều luật phù hợp với câu hỏi này trong dữ liệu.</div>';
-
         autoHighlightWithResult(data);
         return;
       }
 
-      // Tìm maxScore để tính % độ liên quan nếu backend không trả sẵn relevance_percent
       let maxScore = 0;
       results.forEach(r => {
-        if (typeof r.score === "number" && r.score > maxScore) {
-          maxScore = r.score;
-        }
+        if (typeof r.score === "number" && r.score > maxScore) maxScore = r.score;
       });
 
       resultList.innerHTML = "";
@@ -1512,13 +1456,11 @@
         const div = document.createElement("div");
         div.className = "result-item";
 
-        // --- Title với thứ hạng ---
         const title = document.createElement("div");
         title.className = "result-title";
-        title.innerHTML = "<strong>" + (idx + 1) + ".</strong> " +
+        title.innerHTML = "<strong>" + (idx + 1) + "</strong>" +
           escapeHtml(r.description || "(Không có mô tả)");
 
-        // --- Tính % độ liên quan ---
         let relevancePercent = null;
         if (typeof r.relevance_percent === "number") {
           relevancePercent = r.relevance_percent;
@@ -1526,47 +1468,52 @@
           relevancePercent = +(r.score / maxScore * 100).toFixed(2);
         }
 
-        // --- Score row: thanh % + text ---
+        div.appendChild(title);
+
         if (relevancePercent !== null) {
           const scoreRow = document.createElement("div");
           scoreRow.className = "score-row";
 
           const scoreBar = document.createElement("div");
           scoreBar.className = "score-bar";
-
           const fill = document.createElement("div");
           fill.className = "score-bar-fill";
-          const width = Math.max(0, Math.min(relevancePercent, 100));
-          fill.style.width = width + "%";
-
+          fill.style.width = Math.max(0, Math.min(relevancePercent, 100)) + "%";
           scoreBar.appendChild(fill);
 
           const scoreText = document.createElement("div");
           scoreText.className = "score-text";
-          scoreText.textContent = "Độ liên quan: " + relevancePercent + "%";
+          scoreText.textContent = relevancePercent + "% liên quan";
 
           scoreRow.appendChild(scoreBar);
           scoreRow.appendChild(scoreText);
-
-          div.appendChild(title);
           div.appendChild(scoreRow);
-        } else {
-          div.appendChild(title);
         }
 
-        // --- Law info ---
-        const law = document.createElement("div");
-        law.className = "result-law";
-        law.textContent =
-          "Căn cứ: " +
-          (r.law_article || "") +
+        // Tags row
+        const tagsRow = document.createElement("div");
+        tagsRow.className = "result-law";
+
+        const lawText = (r.law_article || "") +
           (r.law_clause ? ", " + r.law_clause : "") +
-          (r.law_point ? ", " + r.law_point : "") +
-          (r.vehicle_category ? " – Đối tượng: " + r.vehicle_category : "");
+          (r.law_point ? ", " + r.law_point : "");
 
-        div.appendChild(law);
+        if (lawText) {
+          const tagLaw = document.createElement("span");
+          tagLaw.className = "tag tag--law";
+          tagLaw.textContent = "Căn cứ: " + lawText;
+          tagsRow.appendChild(tagLaw);
+        }
 
-        // --- Fine ---
+        if (r.vehicle_category) {
+          const tagVehicle = document.createElement("span");
+          tagVehicle.className = "tag tag--vehicle";
+          tagVehicle.textContent = r.vehicle_category;
+          tagsRow.appendChild(tagVehicle);
+        }
+
+        div.appendChild(tagsRow);
+
         if (r.fine_text) {
           const penalty = document.createElement("div");
           penalty.className = "result-penalty";
@@ -1574,7 +1521,6 @@
           div.appendChild(penalty);
         }
 
-        // --- Extra penalties ---
         if (Array.isArray(r.extra_penalties) && r.extra_penalties.length) {
           const extra = document.createElement("div");
           extra.className = "result-extra";
@@ -1591,11 +1537,7 @@
     function populateVehicleFilter(data) {
       const results = data.results || [];
       const categories = new Set();
-      results.forEach(r => {
-        if (r.vehicle_category) {
-          categories.add(r.vehicle_category);
-        }
-      });
+      results.forEach(r => { if (r.vehicle_category) categories.add(r.vehicle_category); });
 
       vehicleFilter.innerHTML = "";
       const optAll = document.createElement("option");
@@ -1612,38 +1554,22 @@
     }
 
     function pushHistory(query, data, decree) {
-      historyData.unshift({
-        query,
-        time: new Date(),
-        data,
-        decree: decree || ""
-      });
-
-      // Nếu quá 10 thì bỏ bớt cuối
+      historyData.unshift({ query, time: new Date(), data, decree: decree || "" });
       if (historyData.length > 10) historyData.pop();
 
-      // Xóa danh sách lịch sử cũ
-      // Tạo danh sách lịch sử mới
       historyList.innerHTML = "";
-      // Render lại danh sách lịch sử mới
       historyData.forEach(item => {
         const div = document.createElement("div");
         div.className = "history-item";
-        // Click lên item lịch sử → hiển thị lại kết quả đã lưu
         div.onclick = () => {
           lastQuery = item.query;
           lastData = item.data;
           lastDecree = item.decree || "";
           currentFilter = "all";
-
-          // Điền lại câu hỏi lên input
           queryInput.value = lastQuery;
-
-          // Cập nhật lại dropdown nghị định cho đúng nhưng KHÔNG gọi doSearch()
           isProgrammaticDecreeChange = true;
           decreeSelect.value = lastDecree || "ND100";
           isProgrammaticDecreeChange = false;
-
           populateVehicleFilter(item.data);
           renderResults();
         };
@@ -1653,8 +1579,7 @@
 
         const t = document.createElement("div");
         t.style.fontSize = "11px";
-        t.style.color = "#999";
-        // Hiển thị thời gian lưu lịch sử theo định dạng "HH:MM:SS"
+        t.style.color = "var(--text-3)";
         t.textContent = item.time.toLocaleTimeString("vi-VN");
 
         div.appendChild(q);
@@ -1670,39 +1595,29 @@
         .replace(/>/g, "&gt;");
     }
 
-    // Gắn sự kiện cho sidebar: click → điền query + gọi tìm kiếm
     function setupSidebar() {
       const sidebarItems = document.querySelectorAll(".sidebar-item");
       sidebarItems.forEach(item => {
         item.addEventListener("click", () => {
           sidebarItems.forEach(i => i.classList.remove("active"));
           item.classList.add("active");
-
           const q = item.dataset.query || "";
           queryInput.value = q;
-          if (q) {
-            doSearch();
-          }
+          if (q) doSearch();
         });
       });
     }
 
-    // Sidebar mapping dựa trên từ khóa để auto-highlight
     const SIDEBAR_KEYWORDS = [
-      { index: 1, keywords: ["tốc độ", "quá tốc độ", "làn đường", "đường cấm", "chuyển làn"] },
-      { index: 2, keywords: ["nồng độ cồn", "rượu bia", "ma túy"] },
-      { index: 3, keywords: ["dừng đỗ", "dừng xe", "đỗ xe", "chắn lối"] },
-      { index: 4, keywords: ["giấy tờ", "gplx", "bằng lái", "đăng ký xe"] },
-      { index: 5, keywords: ["mũ bảo hiểm", "không đội mũ"] },
-      { index: 6, keywords: ["chở người", "quá số người", "quá tải", "cồng kềnh"] },
-      { index: 7, keywords: ["đèn đỏ", "vượt đèn", "tín hiệu giao thông"] },
-      { index: 8, keywords: ["vi phạm", "giao thông"] } // fallback
+      { index: 1, keywords: ["vượt xe", "cấm vượt", "vượt trái phép", "đường nguy hiểm", "khuất tầm nhìn"] },
+      { index: 2, keywords: ["điện thoại", "nhắn tin", "nghe điện thoại", "dùng điện thoại"] },
+      { index: 3, keywords: ["dây an toàn", "thắt dây", "dây đai an toàn"] },
+      { index: 4, keywords: ["ngược chiều", "đường một chiều", "đường cấm", "đi ngược"] },
+      { index: 5, keywords: ["xe cứu thương", "xe ưu tiên", "xe cảnh sát", "còi ưu tiên", "nhường đường"] },
+      { index: 6, keywords: ["đăng kiểm", "hết hạn đăng kiểm", "kiểm định", "quá hạn đăng kiểm"] },
+      { index: 7, keywords: ["đèn vàng", "vượt đèn", "tín hiệu đèn", "đèn đỏ", "tín hiệu giao thông"] },
+      { index: 8, keywords: ["bảo hiểm", "bảo hiểm bắt buộc", "tnds", "vi phạm", "giao thông"] }
     ];
-
-    /**
-     * Tự động highlight item sidebar phù hợp,
-     * dựa trên intent, category hoặc description kết quả đầu tiên.
-     */
 
     function autoHighlightWithResult(data) {
       const sidebarItems = document.querySelectorAll(".sidebar-item");
@@ -1725,34 +1640,25 @@
         });
       }
 
-      // Ưu tiên: intent → category → mô tả lỗi
-      // 1. intent
       tryMatch(intent);
-      // 2. category
       tryMatch(category);
-      // 3. mô tả lỗi
       tryMatch(firstDescription);
-
-      // Nếu không match được gì thì chọn item số 8 (các lỗi khác)
       if (!targetIndex) targetIndex = 8;
 
       const targetItem = document.querySelector(`.sidebar-item:nth-child(${targetIndex})`);
-      if (targetItem) {
-        targetItem.classList.add("active");
-      }
+      if (targetItem) targetItem.classList.add("active");
     }
 
-    // Dark mode toggle + lưu localStorage
     function applyThemeFromStorage() {
       const theme = localStorage.getItem("gtlaw_theme");
       if (theme === "dark") {
         document.body.classList.add("dark-mode");
         darkToggleIcon.textContent = "☀️";
-        darkToggleText.textContent = "Tắt dark mode";
+        darkToggleText.textContent = "Light";
       } else {
         document.body.classList.remove("dark-mode");
         darkToggleIcon.textContent = "🌙";
-        darkToggleText.textContent = "Bật dark mode";
+        darkToggleText.textContent = "Dark";
       }
     }
 
@@ -1762,20 +1668,11 @@
       applyThemeFromStorage();
     });
 
-    // Khi đổi Nghị định (ND100 / ND168)
     decreeSelect.addEventListener("change", () => {
-      // Nếu đang đổi bằng code (click lịch sử) thì bỏ qua
       if (isProgrammaticDecreeChange) return;
-
-      // Nếu ô input đang trống nhưng đã có lastQuery thì dùng lại lastQuery
-      if (!queryInput.value.trim() && lastQuery) {
-        queryInput.value = lastQuery;
-      }
-
+      if (!queryInput.value.trim() && lastQuery) queryInput.value = lastQuery;
       const q = queryInput.value.trim();
-      if (!q) return; // chưa có câu hỏi thì không gọi API
-
-      // Gọi lại search với nghị định mới
+      if (!q) return;
       doSearch();
     });
 
@@ -1789,36 +1686,18 @@
       navTabs.forEach(tab => {
         tab.addEventListener("click", () => {
           const targetTab = tab.dataset.tab;
-
-          // Update active nav tab
           navTabs.forEach(t => t.classList.remove("active"));
           tab.classList.add("active");
 
-          // Show target tab content
-          tabContents.forEach(content => {
-            content.style.display = "none";
-          });
-
+          tabContents.forEach(content => { content.style.display = "none"; });
           const targetContent = document.getElementById(`tab-${targetTab}`);
-          if (targetContent) {
-            targetContent.style.display = "block";
-          }
+          if (targetContent) targetContent.style.display = "block";
 
-          // 🔹 Ẩn/hiện thanh tìm kiếm:
-          // - Hiện ở tab "Tra cứu vi phạm" (search)
-          // - Ẩn ở tab "Tra cứu mức phạt" (fine) và "Văn bản pháp luật" (law)
           if (searchBar) {
-            if (targetTab === "search") {
-              searchBar.style.display = "block";
-            } else {
-              searchBar.style.display = "none";
-            }
+            searchBar.style.display = targetTab === "search" ? "block" : "none";
           }
 
-          // Load stats nếu mở tab thống kê
-          if (targetTab === "stats") {
-            loadSystemStats(false); // false = dùng cache
-          }
+          if (targetTab === "stats") loadSystemStats(false);
         });
       });
     }
@@ -1826,25 +1705,19 @@
     // ============================================
     // LOAD SYSTEM STATISTICS
     // ============================================
-    let cachedStats = null; // Cache stats to avoid multiple API calls
+    let cachedStats = null;
 
     async function loadSystemStats(forceRefresh = false) {
-      // Use cached stats if available and not forcing refresh
       if (cachedStats && !forceRefresh) {
         renderSystemStats(cachedStats);
         renderMiniStats(cachedStats);
         return;
       }
-
       try {
         const res = await fetch(API_STATS_ENDPOINT);
-
-        if (!res.ok) {
-          throw new Error("HTTP " + res.status);
-        }
-
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const stats = await res.json();
-        cachedStats = stats; // Cache the results
+        cachedStats = stats;
         renderSystemStats(stats);
         renderMiniStats(stats);
       } catch (err) {
@@ -1857,39 +1730,27 @@
     function renderSystemStats(stats) {
       const kg = stats.knowledge_graph || {};
       const info = stats.system_info || {};
-
-      // System Overview
-      // Support both 'behavior' and 'violation' labels
       document.getElementById("stat-violations").textContent =
         kg.node_types?.behavior || kg.node_types?.violation ||
         kg.node_types?.Behavior || kg.node_types?.Violation || 0;
-      document.getElementById("stat-nodes").textContent =
-        kg.total_nodes || 0;
-      document.getElementById("stat-relations").textContent =
-        kg.total_relations || 0;
-      document.getElementById("stat-density").textContent =
-        (kg.graph_density || 0).toFixed(3);
-
-      // Capabilities
+      document.getElementById("stat-nodes").textContent = kg.total_nodes || 0;
+      document.getElementById("stat-relations").textContent = kg.total_relations || 0;
+      document.getElementById("stat-density").textContent = (kg.graph_density || 0).toFixed(3);
       renderCapabilities(info.capabilities || {});
     }
 
     function renderCapabilities(capabilities) {
       const container = document.getElementById("capabilities-container");
       container.innerHTML = "";
-
       for (const [name, enabled] of Object.entries(capabilities)) {
         const box = document.createElement("div");
         box.className = "capability-box";
-
         const icon = document.createElement("div");
         icon.className = "capability-icon";
         icon.textContent = enabled ? "✅" : "❌";
-
         const label = document.createElement("div");
         label.className = "capability-name";
         label.textContent = name.replace(/_/g, " ").replace(/\b\w/g, l => l.toUpperCase());
-
         box.appendChild(icon);
         box.appendChild(label);
         container.appendChild(box);
@@ -1898,43 +1759,29 @@
 
     function renderMiniStats(stats) {
       const kg = stats.knowledge_graph || {};
-
-      // Update mini stats in sidebar
       const violations = kg.node_types?.behavior || kg.node_types?.violation ||
         kg.node_types?.Behavior || kg.node_types?.Violation || 0;
-      const totalNodes = kg.total_nodes || 0;
-      const totalRelations = kg.total_relations || 0;
-      const density = (kg.graph_density || 0).toFixed(3);
-
       document.getElementById("mini-stat-violations").textContent = violations.toLocaleString();
-      document.getElementById("mini-stat-nodes").textContent = totalNodes.toLocaleString();
-      document.getElementById("mini-stat-relations").textContent = totalRelations.toLocaleString();
-      document.getElementById("mini-stat-density").textContent = density;
+      document.getElementById("mini-stat-nodes").textContent = (kg.total_nodes || 0).toLocaleString();
+      document.getElementById("mini-stat-relations").textContent = (kg.total_relations || 0).toLocaleString();
+      document.getElementById("mini-stat-density").textContent = (kg.graph_density || 0).toFixed(3);
     }
 
     function showStatsError() {
-      document.getElementById("stat-violations").textContent = "Error";
-      document.getElementById("stat-nodes").textContent = "Error";
-      document.getElementById("stat-relations").textContent = "Error";
-      document.getElementById("stat-density").textContent = "Error";
-
-      const capContainer = document.getElementById("capabilities-container");
-      capContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Không thể tải dữ liệu. Vui lòng kiểm tra kết nối API.</p>';
+      ["stat-violations","stat-nodes","stat-relations","stat-density"]
+        .forEach(id => { document.getElementById(id).textContent = "—"; });
+      const c = document.getElementById("capabilities-container");
+      c.innerHTML = '<p style="text-align:center;color:var(--text-3);padding:16px;">Không thể tải dữ liệu. Vui lòng kiểm tra kết nối API.</p>';
     }
 
     function showMiniStatsError() {
-      document.getElementById("mini-stat-violations").textContent = "?";
-      document.getElementById("mini-stat-nodes").textContent = "?";
-      document.getElementById("mini-stat-relations").textContent = "?";
-      document.getElementById("mini-stat-density").textContent = "?";
+      ["mini-stat-violations","mini-stat-nodes","mini-stat-relations","mini-stat-density"]
+        .forEach(id => { document.getElementById(id).textContent = "?"; });
     }
 
-    // Refresh stats button
     const refreshStatsBtn = document.getElementById("refresh-stats-btn");
     if (refreshStatsBtn) {
-      refreshStatsBtn.addEventListener("click", () => {
-        loadSystemStats(true); // true = force refresh (no cache)
-      });
+      refreshStatsBtn.addEventListener("click", () => loadSystemStats(true));
     }
 
     // ============================================
@@ -1942,46 +1789,32 @@
     // ============================================
     const lawSelect = document.getElementById("law-select");
     const lawPdfFrame = document.getElementById("law-pdf-frame");
-    // const lawFileInput = document.getElementById("law-file-input"); // nếu dùng upload
 
-    // Map value -> đường dẫn file PDF trên server
     function getLawPdfUrl(code) {
       switch (code) {
-        case "ND100":
-          return "pdf/ND100_2019_ND-CP.pdf";
-        case "ND168":
-          return "pdf/ND168_2024_ND-CP.pdf";
-        default:
-          return "";
+        case "ND100": return "pdf/ND100_2019_ND-CP.pdf";
+        case "ND168": return "pdf/ND168_2024_ND-CP.pdf";
+        default: return "";
       }
     }
 
     function updateLawPdf() {
       if (!lawSelect || !lawPdfFrame) return;
-      const url = getLawPdfUrl(lawSelect.value);
-      lawPdfFrame.src = url;
+      lawPdfFrame.src = getLawPdfUrl(lawSelect.value);
     }
 
-    // Đổi văn bản trong dropdown -> đổi file PDF
     if (lawSelect && lawPdfFrame) {
       lawSelect.addEventListener("change", updateLawPdf);
-
-      // Load mặc định khi mở trang
       updateLawPdf();
     }
 
     if (searchBtn) {
-      searchBtn.addEventListener("click", () => {
-        doSearch();
-      });
+      searchBtn.addEventListener("click", () => doSearch());
     }
 
     if (queryInput) {
-      queryInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          doSearch();
-        }
+      queryInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); doSearch(); }
       });
     }
 
@@ -1989,8 +1822,6 @@
     setupSidebar();
     setupTabs();
     applyThemeFromStorage();
-
-    // Load mini stats on page load
     loadSystemStats();
   </script>
 </body>

@@ -1,6 +1,15 @@
 import json
+import re
 from neo4j import GraphDatabase
 from sentence_transformers import SentenceTransformer
+
+
+def _unique_violation_id(item: dict) -> str:
+    """Tạo ID duy nhất tránh trùng giữa ND100 và ND168 (vd: ND100_390, ND168_390)."""
+    doc = item.get("legal_basis", {}).get("document", "")
+    m = re.search(r"Nghị định\s*(\d+)/", doc, re.IGNORECASE)
+    prefix = m.group(1) if m else "0"
+    return f"ND{prefix}_{item['id']}"
 
 IMPORT_QUERY = """
 // --- 1. Legal Hierarchy ---
@@ -71,7 +80,7 @@ class TrafficLawQADataLoader:
         
         tx.run(IMPORT_QUERY, 
             # Mapping JSON fields to Cypher parameters
-            vid=item['id'],
+            vid=_unique_violation_id(item),
             desc=item['description'],
             severity=item.get('severity', 'Unknown'),
             embedding=vector,
@@ -87,10 +96,8 @@ class TrafficLawQADataLoader:
             fine_max=item['penalty']['fine_max'],
             currency=item['penalty']['currency'],
             
-            additional_measures=item['additional_measures']
+            additional_measures=item.get('additional_measures', [])
         )
-    
-        print(f"Data imported!!!!!!!!")
     
     def clear_database(self):
         with self.driver.session() as session:

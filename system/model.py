@@ -156,14 +156,21 @@ class Model:
             kw_results_local = session.run(keyword_query, **kw_params).data()
             return vec_results_local, kw_results_local
         
+        # Map UI document_name (ND100, ND168) to Neo4j LegalDocument.name
+        DECREE_NAME_MAP = {
+            "ND100": "Nghị định 100/2019/NĐ-CP",
+            "ND168": "Nghị định 168/2024/NĐ-CP",
+        }
+
         with driver.session() as session:
             # Build filter clause
             filter_conditions = []
             params = {}
             
             if decree_filter:
-                filter_conditions.append("doc.name = $decree_id")
-                params["decree_id"] = decree_filter
+                doc_name = DECREE_NAME_MAP.get(decree_filter, decree_filter)
+                filter_conditions.append("doc.name = $decree_doc_name")
+                params["decree_doc_name"] = doc_name
 
             # if category_filters:
             #     filter_conditions.append("EXISTS { (node)-[:APPLIES_TO]->(v:VehicleType) WHERE v.name IN $categories }")
